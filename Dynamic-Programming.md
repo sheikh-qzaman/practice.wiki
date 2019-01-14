@@ -23,8 +23,8 @@ Now for length 3 to l, we have to fill the table. For all s(i..j) if s[i] == s[j
 ![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/table4.jpg)
 
 After filling the full table we need to find the cell of highest length with value True. Instead of searching later, we can update the index of each cell which has value True. As the table is getting filled in increasing order of length, so these index will reflect the start and end index of the longest palindrome.
-
-`public String longestPalindrome(String s) {
+````
+public String longestPalindrome(String s) {
         if (s.length() == 0 || s.length() == 1) return s;
         else if (s.length() == 2 && s.charAt(0) == s.charAt(1)) {
             return s;
@@ -61,4 +61,5 @@ After filling the full table we need to find the cell of highest length with val
         }
 
         return s.substring(r, c + 1);
-    }`
+    }
+````
