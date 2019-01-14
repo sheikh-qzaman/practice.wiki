@@ -13,7 +13,12 @@ We'll work on filling up the table bottom up, where tab[0][l - 1] will be the la
 
 All string of length one will be palindrome. Fill the diagonal portion of the table where i = j with true.
 
+![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/table1.jpg)
+
 Now we need to find all palindrome of length two, s(i..j) such as s(0..1), s(2..3). If s[i] == s[j] fill the cell with true, else false.
 
-Now for length 3 to l, we'll 
-![](https://www.google.com/url?sa=i&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwji-N2pvezfAhXcFjQIHToaDUAQjRx6BAgBEAU&url=https%3A%2F%2Fwww.roomandboard.com%2Fcatalog%2Fdining-and-kitchen%2Ftables&psig=AOvVaw15aT7a275OqsAr8QDEu-Nh&ust=1547528038601075)
+![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/table2.jpg)
+
+Now for length 3 to l, we have to fill the table. For all s(i..j) if s[i] == s[j] and s[i + 1][j -1] (s(i-1..j-1)), s[i][j] = True. For example, s[1..3], s[1][3] = True, because s[1] == s[3] and s[0..2] = True.
+![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/table4.jpg)
+
