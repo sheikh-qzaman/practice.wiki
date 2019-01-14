@@ -22,3 +22,5 @@ Now we need to find all palindrome of length two, s(i..j) such as s(0..1), s(2..
 Now for length 3 to l, we have to fill the table. For all s(i..j) if s[i] == s[j] and s[i + 1][j -1] (s(i-1..j-1)), s[i][j] = True. For example, s[1..3], s[1][3] = True, because s[1] == s[3] and s[0..2] = True.
 ![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/table4.jpg)
 
+After filling the full table we need to find the cell of highest length with value True. Instead of searching later, we can update the index of each cell which has value True. As the table is getting filled in increasing order of length, so these index will reflect the start and end index of the longest palindrome.
+
