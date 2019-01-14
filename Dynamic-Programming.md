@@ -24,3 +24,41 @@ Now for length 3 to l, we have to fill the table. For all s(i..j) if s[i] == s[j
 
 After filling the full table we need to find the cell of highest length with value True. Instead of searching later, we can update the index of each cell which has value True. As the table is getting filled in increasing order of length, so these index will reflect the start and end index of the longest palindrome.
 
+`public String longestPalindrome(String s) {
+        if (s.length() == 0 || s.length() == 1) return s;
+        else if (s.length() == 2 && s.charAt(0) == s.charAt(1)) {
+            return s;
+        }
+        boolean[][] tab = new boolean[s.length()][s.length()];
+        int r = -1;
+        int c = -1;
+
+        // all substring length 1
+        for(int i = 0; i < s.length(); i++) {
+            tab[i][i] = true;
+            r = i;
+            c = i;
+        }
+
+        // all susbstring length 2
+        for(int i = 0; i < s.length() - 1; i++) {
+            if(s.charAt(i) == s.charAt(i + 1)) {
+                tab[i][i + 1] = true;
+                r = i;
+                c = i + 1;
+            }
+        }
+
+        // all other length
+        for(int len = 3; len <= s.length(); len++) {
+            for(int row = 0, col = row + len - 1; row < s.length() && col < s.length(); row++, col = row + len - 1) {
+                if(s.charAt(row) == s.charAt(col) && tab[row + 1][col - 1]) {
+                        tab[row][col] = true;
+                        r = row;
+                        c = col;
+                }
+            }
+        }
+
+        return s.substring(r, c + 1);
+    }`
