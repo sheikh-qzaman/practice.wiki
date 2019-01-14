@@ -16,3 +16,4 @@ All string of length one will be palindrome. Fill the diagonal portion of the ta
 Now we need to find all palindrome of length two, s(i..j) such as s(0..1), s(2..3). If s[i] == s[j] fill the cell with true, else false.
 
 Now for length 3 to l, we'll 
+![](https://www.google.com/url?sa=i&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwji-N2pvezfAhXcFjQIHToaDUAQjRx6BAgBEAU&url=https%3A%2F%2Fwww.roomandboard.com%2Fcatalog%2Fdining-and-kitchen%2Ftables&psig=AOvVaw15aT7a275OqsAr8QDEu-Nh&ust=1547528038601075)
