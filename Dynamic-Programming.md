@@ -1,3 +1,4 @@
+[Top down vs bottom up dynamic programming](https://www.geeksforgeeks.org/tabulation-vs-memoizatation/)
 ## 5. Longest Palindromic Substring.
 ### Description Given a string s, find the longest palindromic substring in s. You may assume that the maximum length of s is 1000.
 
@@ -93,3 +94,4 @@ For example for the grid in Fig 1, We can calculate the base cases as in Fig 2.
 ![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/table5.jpg)
 
 Then all the other cases can be calculated as in Fig 3. For each cell (i,j), cost[i][j] = A[i][j] + min(A[i][j+1], A[i+1][j]).
+cost[0][0] will be the min path sum.
