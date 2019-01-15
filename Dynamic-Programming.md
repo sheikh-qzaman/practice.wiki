@@ -80,3 +80,16 @@ First of all, we can create a recursion tree from starting point (0,0). From (0,
 Now, as we can see, multiple nodes are getting computed again and again [i.e. (1,1)]. We can save the results of these nodes and use them as needed. This approach would result in top down or Memoization approach of Dynamic Programming.
 
 On the other hand, we can use bottom up approach as well. The base case would be (m,n) = 1. Actually we can fill the bottom row and right most column with 1. Because from anywhere from those position there is only one way to reach (m,n). Now we can fill all the remaining cells summing up (i,j+1) and (i+1, j) to (i,j). (0,0) position will hold the total unique paths.
+
+## 64. Minimum Path Sum
+### Description
+Given a m x n grid filled with non-negative numbers, find a path from top left to bottom right which minimizes the sum of all numbers along its path.
+
+### Solution
+This can be solved as a recursion tree as well. But we'll try to solve this as bottom up dynamic programming way straight forward. Now again the base case would be position (m,n). The cost is just A[m][n]. We take another m x n array and put the cost of reaching (m,n) from each position. We can also fill the bottom row and right column increasingly.
+
+For example for the grid in Fig 1, We can calculate the base cases as in Fig 2. 
+
+![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/table5.jpg)
+
+Then all the other cases can be calculated as in Fig 3. For each cell (i,j), cost[i][j] = A[i][j] + min(A[i][j+1], A[i+1][j]).
