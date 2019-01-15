@@ -77,4 +77,6 @@ First of all, we can create a recursion tree from starting point (0,0). From (0,
 
 ![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/tree1.jpg)
 
-Now, as we can see,
+Now, as we can see, multiple nodes are getting computed again and again [i.e. (1,1)]. We can save the results of these nodes and use them as needed. This approach would result in top down or Memoization approach of Dynamic Programming.
+
+On the other hand, we can use bottom up approach as well. The base case would be (m,n) = 1. Actually we can fill the bottom row and right most column with 1. Because from anywhere from those position there is only one way to reach (m,n). Now we can fill all the remaining cells summing up (i,j+1) and (i+1, j) to (i,j). (0,0) position will hold the total unique paths.
