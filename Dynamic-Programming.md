@@ -63,3 +63,18 @@ public String longestPalindrome(String s) {
         return s.substring(r, c + 1);
     }
 ````
+
+## 62. Unique Paths
+### Description
+A robot is located at the top-left corner of a m x n grid (marked 'Start' in the diagram below).
+
+The robot can only move either down or right at any point in time. The robot is trying to reach the bottom-right corner of the grid (marked 'Finish' in the diagram below).
+
+How many possible unique paths are there?
+
+### Solution
+First of all, we can create a recursion tree from starting point (0,0). From (0,0), we have to options, going right (0,1) and going down (1,0). We can further go down the recursion tree until we reach (m,n). At that point return 1. So all the tree paths reaching (m,n) would return 1 and need to be aggregated at initial callpoint.
+
+![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/tree1.jpg)
+
+Now, as we can see,
