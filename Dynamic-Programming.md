@@ -82,6 +82,13 @@ Now, as we can see, multiple nodes are getting computed again and again [i.e. (1
 
 On the other hand, we can use bottom up approach as well. The base case would be (m,n) = 1. Actually we can fill the bottom row and right most column with 1. Because from anywhere from those position there is only one way to reach (m,n). Now we can fill all the remaining cells summing up (i,j+1) and (i+1, j) to (i,j). (0,0) position will hold the total unique paths.
 
+## 63. Unique Paths II
+### Description
+This problem is same as 62, but there are obstacles on the grid. 0 means obstacle, 1 means no obstacle.
+
+### Solution
+We can solve this either by top down or bottom up dynamic programming approach.
+
 ## 64. Minimum Path Sum
 ### Description
 Given a m x n grid filled with non-negative numbers, find a path from top left to bottom right which minimizes the sum of all numbers along its path.
