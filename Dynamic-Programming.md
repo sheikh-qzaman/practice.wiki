@@ -122,4 +122,4 @@ As we can see from the recursion tree, we can take one number (2) or two numbers
 
 A top down solution will be trivial and we can improve the runtime by memoization. However how can we come up with the bottom up solution from the recursion tree.
 
-
+As we can see from the first level, on the left subtree we decode 2, and remaining (615), on the right subtree we decode 26 and remaining (15). So basically for each digit at position i, we solve or rather use the previously calculated value of position i + 1 and i + 2. If we solve the base cases, s[n-1] and s[n-2] we can increasingly solve s[n-3]...s[0].
