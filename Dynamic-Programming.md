@@ -102,3 +102,18 @@ For example for the grid in Fig 1, We can calculate the base cases as in Fig 2.
 
 Then all the other cases can be calculated as in Fig 3. For each cell (i,j), cost[i][j] = A[i][j] + min(A[i][j+1], A[i+1][j]).
 cost[0][0] will be the min path sum.
+
+## 91. Decode Ways
+### Description
+A message containing letters from A-Z is being encoded to numbers using the following mapping:
+
+'A' -> 1
+'B' -> 2
+...
+'Z' -> 26
+Given a non-empty string containing only digits, determine the total number of ways to decode it.
+
+### Solution
+This is an interesting problem, somehow I couldn't recall how I solved it in bottom up approach. However let's analyze the recursion tree first.
+
+![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/tree2.jpg)
