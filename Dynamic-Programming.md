@@ -120,6 +120,8 @@ This is an interesting problem, somehow I couldn't recall how I solved it in bot
 
 As we can see from the recursion tree, we can take one number (2) or two numbers (26) and the rest of the subproblem can be solved recursively. After we consume all the numbers to the last we'll return 1. If any subtree is not decodable, we'll return 0. The aggregate will be computed at the root of the tree.
 
-A top down solution will be trivial and we can improve the runtime by memoization. However how can we come up with the bottom up solution from the recursion tree.
+A top down solution will be trivial and we can improve the runtime by memoization. 
+
+However how can we come up with the bottom up solution from the recursion tree.
 
 As we can see from the first level, on the left subtree we decode 2, and remaining (615), on the right subtree we decode 26 and remaining (15). So basically for each digit at position i, we solve or rather use the previously calculated value of position i + 1 and i + 2. If we solve the base cases, s[n-1] and s[n-2] we can increasingly solve s[n-3]...s[0].
