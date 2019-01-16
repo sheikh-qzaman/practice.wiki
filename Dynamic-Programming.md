@@ -117,3 +117,9 @@ Given a non-empty string containing only digits, determine the total number of w
 This is an interesting problem, somehow I couldn't recall how I solved it in bottom up approach. However let's analyze the recursion tree first.
 
 ![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/tree2.jpg)
+
+As we can see from the recursion tree, we can take one number (2) or two numbers (26) and the rest of the subproblem can be solved recursively. After we consume all the numbers to the last we'll return 1. If any subtree is not decodable, we'll return 0. The aggregate will be computed at the root of the tree.
+
+A top down solution will be trivial and we can improve the runtime by memoization. However how can we come up with the bottom up solution from the recursion tree.
+
+
