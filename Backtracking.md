@@ -28,3 +28,8 @@ public void permuteHelper(int[] nums, List<Integer> tmpList, List<List<Integer>>
     }
 }
 ````
+
+Now if array A contains duplicate elements, how do we handle it? Our previous condition check for whether the element already exists in the temporary list won't work. We have to be more specific on which element is being used. We can maintain a boolean array representing which specific index element is being used. If any element is being used we skip it. But to avoid including same permutation twice, for example if A=[3,1,3'], there will be two permutation {3,1,3'} and {3',1,3}. They are essentially same permutation. To address this we need to sort the input array. The idea is if the second duplicate element occurs and the first one doesn't occur that's a duplicate permutation. Because if this was going to be a unique permutation, that would have been covered by the first duplicate element anyway. So every time we encounter a number (i) we check whether the previous number (i - 1) is same and if i - 1 element is not being used, discard this branch.
+
+Subsets: Finding all subsets will require some changes from permutation problem. In the permutation problem we add the temp list when the length become the same as the array. In case of subset we'll add the temp list each time an element is added. Furthermore, the start index of each call has to be started after the index of last call. So we'll pass the start index from the recursive call (i + 1).
+If the input array contains duplicate items, we need to discard the duplicate items. If i and i - 1 are same, only time we include item i is when the i == start, i.e. on the leftmost branch.
