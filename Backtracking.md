@@ -15,8 +15,9 @@ public List<List<Integer>> permute(int[] nums) {
         permuteHelper(nums, new ArrayList<>(), list);
         return list;
     }
-
-    public void permuteHelper(int[] nums, List<Integer> tmpList, List<List<Integer>> list) {
+`
+`
+public void permuteHelper(int[] nums, List<Integer> tmpList, List<List<Integer>> list) {
         if (tmpList.size() == nums.length) list.add(new ArrayList<>(tmpList));
         else {
             for (int i = 0; i < nums.length; i++) {
