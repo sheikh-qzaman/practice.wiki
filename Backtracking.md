@@ -1,3 +1,7 @@
 Leetcode Backtracking patterns: 
 * https://leetcode.com/problems/permutations/discuss/18239/A-general-approach-to-backtracking-questions-in-Java-(Subsets-Permutations-Combination-Sum-Palindrome-Partioning)
 * https://medium.com/leetcode-patterns/leetcode-pattern-3-backtracking-5d9e5a03dc26
+
+Backtracking is a form of recursive solution where the result contains a set instead of a single value. So we have to explore all the branches of the recursion tree. However some of the branches will not be visited due to constraints. Backtracking will always involve maintaining an intermediate data structure. The data structure needs to be adjusted after returning from each recursive call. Let's take finding permutation for example. Here we're given an array i.e. A = [1,2,3]. We need to find all the permutations of A. How to approach this problem? Well, first of all we need to start with each element in A as first item of the permutation. 
+
+![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/bt2.jpg)
