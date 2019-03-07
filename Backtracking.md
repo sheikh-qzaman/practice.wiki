@@ -9,24 +9,20 @@ Backtracking is a form of recursive solution where the result contains a set ins
 In each recursive call we'll start from the beginning of the array and add an element into the temporary list T. Now we don't want to add same element twice, so we'll check whether the element already exists. We loop until we find an element not present in T and add it. If the length of T is the same as A, that permutation is ready and we insert into the result list. As T will be preserved across recursion, we need to remove the last element after each recursion finishes.
 Note that, in each iteration we need to start from index 0.
 
-`
-public List<List<Integer>> permute(int[] nums) {
-        List<List<Integer>> list = new ArrayList<>();
-        permuteHelper(nums, new ArrayList<>(), list);
-        return list;
-    }
-`
-`
+`public List<List<Integer>> permute(int[] nums) {
+    List<List<Integer>> list = new ArrayList<>();
+    permuteHelper(nums, new ArrayList<>(), list);
+    return list;
+}     
 public void permuteHelper(int[] nums, List<Integer> tmpList, List<List<Integer>> list) {
-        if (tmpList.size() == nums.length) list.add(new ArrayList<>(tmpList));
-        else {
-            for (int i = 0; i < nums.length; i++) {
-                if (!tmpList.contains(nums[i])) {
-                    tmpList.add(nums[i]);
-                    permuteHelper(nums, tmpList, list);
-                    tmpList.remove(tmpList.size() - 1);
-                }
+    if (tmpList.size() == nums.length) list.add(new ArrayList<>(tmpList));
+    else {
+        for (int i = 0; i < nums.length; i++) {
+            if (!tmpList.contains(nums[i])) {
+                tmpList.add(nums[i]);
+                permuteHelper(nums, tmpList, list);
+                tmpList.remove(tmpList.size() - 1);
             }
         }
     }
-`
+}`
