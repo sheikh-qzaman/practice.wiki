@@ -45,3 +45,7 @@ board =
 
 Given word = "ABCCED", return true.
 ```
+
+Here we need to search the given word from each position of the board. So there will be a loop for the length of the board. From that loop we can do a dfs to search the given word. As from every position we can go left, right, up and down, we need to maintain a visited array. The key here is, whenever we've finished visiting the node, we need to update the visited flag, otherwise other paths won't be able to visit that node again.
+
+![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/bt3.jpg)
