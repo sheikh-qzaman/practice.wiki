@@ -33,3 +33,15 @@ Now if array A contains duplicate elements, how do we handle it? Our previous co
 
 Subsets: Finding all subsets will require some changes from permutation problem. In the permutation problem we add the temp list when the length become the same as the array. In case of subset we'll add the temp list each time an element is added. Furthermore, the start index of each call has to be started after the index of last call. So we'll pass the start index from the recursive call (i + 1).
 If the input array contains duplicate items, we need to discard the duplicate items. If i and i - 1 are same, only time we include item i is when the i == start, i.e. on the leftmost branch.
+
+Word Search: 
+```
+board =
+[
+  ['A','B','C','E'],
+  ['S','F','C','S'],
+  ['A','D','E','E']
+]
+
+Given word = "ABCCED", return true.
+```
