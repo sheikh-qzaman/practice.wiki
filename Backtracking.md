@@ -49,3 +49,38 @@ Given word = "ABCCED", return true.
 Here we need to search the given word from each position of the board. So there will be a loop for the length of the board. From that loop we can do a dfs to search the given word. As from every position we can go left, right, up and down, we need to maintain a visited array. The key here is, whenever we've finished visiting the node, we need to update the visited flag, otherwise other paths won't be able to visit that node again.
 
 ![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/bt3.jpg)
+
+```
+public boolean exist(char[][] M, String S) {
+        boolean[][] visited;
+
+        for (int l = 0; l < M.length; l ++) {
+            for (int m = 0; m < M[0].length; m++) {
+                visited = new boolean[M.length][M[0].length];
+                if (dfs2(M, S, l, m, 0, visited)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public boolean dfs2(char[][] M, String S, int l, int m, int x, boolean[][] visited) {
+        if (l < 0 || l >= M.length || m < 0 || m >= M[0].length) {
+            return false;
+        } else if (visited[l][m]) {
+            return false;
+        }
+        else if (M[l][m] == S.charAt(x) && x == S.length() - 1) {
+            return true;
+        } else if (M[l][m] == S.charAt(x)) {
+            visited[l][m] = true;
+            boolean b = dfs2(M, S, l + 1, m, x + 1, visited) || dfs2(M, S, l - 1, m, x + 1, visited) ||
+                    dfs2(M, S, l, m + 1, x + 1, visited) || dfs2(M, S, l, m - 1, x + 1, visited);
+            visited[l][m] = false;
+            return b;
+        } else {
+            return false;
+        }
+    }
+```
