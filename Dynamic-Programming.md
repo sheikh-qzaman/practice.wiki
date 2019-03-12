@@ -1,4 +1,5 @@
 [Top down vs bottom up dynamic programming](https://www.geeksforgeeks.org/tabulation-vs-memoizatation/)
+### https://www.youtube.com/watch?v=lDYIvtBVmgo
 ## 5. Longest Palindromic Substring.
 ### Description Given a string s, find the longest palindromic substring in s. You may assume that the maximum length of s is 1000.
 
