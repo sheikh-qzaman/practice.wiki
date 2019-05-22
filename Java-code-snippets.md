@@ -17,3 +17,14 @@ for(Map.Entry<String, List<String>> entry : map.entrySet()) {
     entry.getKey();
 }
 ```
+
+### Priority Queue
+* The default behavior of PriorityQueue is max heap. To override use Comparator.
+```
+PriorityQueue<Integer> pq = new PriorityQueue<>((e1,e2) -> {
+    return e1 - e2;});
+List<Integer> list = new ArrayList<>();
+IntStream.range(0, a.length).forEach(i -> list.add(a[i]));
+pq.addAll(list);
+```
+Returning e1 - e2 will form max heap. Return e2 - e1 to form min heap.
