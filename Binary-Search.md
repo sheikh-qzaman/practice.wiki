@@ -32,4 +32,18 @@ public int search(int[] nums) {
 }
 ```
 The above code still doesn't work. Whenever, our mid is first element, ```nums[mid] < nums[mid - 1]``` condition will fail. Now, we can add some check for that, but that is rather messy. If we don't do the check whether mid is actually the pivot element, eventually we'll be left with one element and that will be the pivot. Here, we're not checking whether the mid is the pivot but rather discarding half of array each time until we're left with one element. Notice, when right subarray contains the pivot, we adjust ```lo``` to ```mid + 1```, else ``` hi = mid``` because we mid itself can be pivot. Also we can't loop until ```lo <= hi``` as that will loop infinitely. So, we have to loop until ```lo < hi```. 
+* How to find element less than target?
+```
+public int search(int[] nums, int target) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] < target) lo = mid + 1;
+        else hi = mid - 1;
+    }
 
+    if (nums[lo] >= target) return lo - 1;
+    else return lo;
+}
+```
+Here we're not finding an actual element but reducing the search to a single element. Now, if mid is less than target mid can still be the answer, but we are discarding mid by ```lo = mid + ``` the reason being when we are down to two elements, mid will be the first element. In that case we'll be in infinite loop with lo always being mid and mid always being the first element. For the case where mid is greater than target there is no problem of discarding mid as mid will not be part of the solution. So, after the loop finishes we've to check whether lo is actually greater or equal to target or not and adjust accordingly.
