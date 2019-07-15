@@ -1,5 +1,6 @@
-DPDK:
-Secure Tunnel:
+## DPDK:
+
+## Secure Overlay:
 If NFVIS sits behind NAT and the orchestrator doesn't have access to NFVIS. So we need to create a secure tunnel with NFVIS and orchestrator. Secure tunnel has tunnel IP and a system IP. When creating the tunnel, we need to know what is the outgoing interface to use. For a zero touch deployment PnP can push the config, but it doesn't know which is WAN interface. We provide a config for setting the wan to wan-br by default, if not pushed. With the case of Dual WAN, any of the wan interface can be the active interface. So another variable to declare the second wan interface. Tunnel will try to establish on the first, if it fails it will try the second one.
 Single IP:
 If we only have one IP available for NFVIS and that has to be given to ISRv then we setup route to access NFVIS through NFVIS. Once NFVIS boots up it'll take the WAN IP. Then when ISRv is deployed in single IP mode, NFVIS will release the IP and ISRv will overtake. But if ISRv goes down or crashes, then NFVIS loses connectivity. So NFVIS has to monitor ISRv and take over the IP if necessary. 
