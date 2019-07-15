@@ -1,0 +1,36 @@
+DPDK:
+Secure Tunnel:
+If NFVIS sits behind NAT and the orchestrator doesn't have access to NFVIS. So we need to create a secure tunnel with NFVIS and orchestrator. Secure tunnel has tunnel IP and a system IP. When creating the tunnel, we need to know what is the outgoing interface to use. For a zero touch deployment PnP can push the config, but it doesn't know which is WAN interface. We provide a config for setting the wan to wan-br by default, if not pushed. With the case of Dual WAN, any of the wan interface can be the active interface. So another variable to declare the second wan interface. Tunnel will try to establish on the first, if it fails it will try the second one.
+Single IP:
+If we only have one IP available for NFVIS and that has to be given to ISRv then we setup route to access NFVIS through NFVIS. Once NFVIS boots up it'll take the WAN IP. Then when ISRv is deployed in single IP mode, NFVIS will release the IP and ISRv will overtake. But if ISRv goes down or crashes, then NFVIS loses connectivity. So NFVIS has to monitor ISRv and take over the IP if necessary. 
+Dual WAN:
+If both WAN have DHCP then we'll try getting DHCP IP on both interfaces, whichever succeeded will be the WAN interface. But then we'll have toggling between the WAN interfaces. So we run the dhclient on the first interface, if that fails we run on second one. It'll toggle between the interfaces. Once the system logs in for the first time, there is option to stop the toggling behavior and set the correct WAN interface. If any of the WAN interface is set to manual IP then toggling will stop and the other interface will try to get DHCP IP.
+## Dual DHCP:
+Dual DHCP Findings and Behavior:
+By Default, both wan-br and wan2-br will be on DHCP mode.
+Both of the interfaces will try to acquire DHCP IP, after getting IP, a default gateway through that interface will be added to the route table.
+The interface which gets IP later will have the route entry at the top of the table.
+Even though there are multiple default gateway, only the topmost one will be active. Running config should reflect the current active gateway.
+Changes are required in dhclient to achieve supporting dual gateway in the routing table. Currently, dhclient will overwrite the previous default gateway.
+In case of setting IP manually to any DHCP interface, default gateway entry should be removed for that interface.
+In the event of interface goes down, the default gateway should be removed. The behavior I’ve seen: If i.e. wan-br is getting dhcp IP through GE0-0, turning GE0-0 down, neither stops the dhclient on wan-br nor the removes the IP/Gateway. Only when wan-br is down, the IP and gateway is gone.
+Currently with dual WAN we have toggling behavior, where if any of the interface gets DHCP IP the interface stops trying to acquire DHCP IP. With Dual DHCP, that’s not necessary anymore. Both interface will continue to acquire dhcp IP.
+The wan IP will be of the interface with active gateway.
+
+1. When the physical interface connected to the wan-br (or any other bridge)
+    goes down, you have to remove the corresponding default gateway learned
+    from wan-br.
+2. If two links are connected to the wan-br (link bundling), then when both the
+    links are down, then remove the default gateway learned through the
+    port channel interface.
+3. Make sure the above works when an interface is administratively shutdown
+    or when a cable is removed or the link goes down.
+4. We also support DHCP configuration on any bridge in the system (not only
+     the wan-br, wan2-br and mgmt. interface). So you should test this logic
+     with other types of bridges also.
+
+### Dual DHCP problem with secure overlay:
+Secure overlay establishes the tunnel with WAN interface, if with Dual DHCP the active interface changes, then we have to identify the change and re-establish the connection.
+## Track State
+When a NIC goes down the VM is not aware of the state of the NIC as it is connected to a bridge. So NIC state change needs to be captured. Ifplugd provides a way to put hook on the interface, whenever a interface state changes netconf notification is sent. Then get which bridge the nic is connected and change the state of the interfaces of the VMs on that bridge.
+Monitoring
