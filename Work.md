@@ -1,5 +1,6 @@
 ## DPDK:
 DPDK is a library which works in conjunction with OVS. In plain OVS the control plane is in user space but the data plane is in kernel space. So when a packet routing entry is missed, there needs to be context switch between from the kernel space to user space. In case of DPDK both control and data plane are in user space. So there are no context switch. Thus improve in performance.
+* PMD core allocation needs to take care of NUMA nodes.
 ### ISRv can't handle multiple queue. Packets drop.
 ### Hugepage
 VM and OVS needs hugepages. The rest of the system uses regular pages. Allocating hugepages upfront limits the system to grow if needed. We can't predict how much RAM is enough. Tomcat/Java also hogs lots of RAM. Dynamic hugepage solves the problem, but if the system memory is fragmented then the performance will not be as good. Also setting up large size of hugepage takes lots of time. Some of the system has very high RAM. Hugepage allocation during after system comes up takes too long, needs to be done during system boots up. 1GB huge pages are better but smaller VM's will waste RAM.
@@ -40,3 +41,5 @@ Secure overlay establishes the tunnel with WAN interface, if with Dual DHCP the 
 ## Track State
 When a NIC goes down the VM is not aware of the state of the NIC as it is connected to a bridge. So NIC state change needs to be captured. Ifplugd provides a way to put hook on the interface, whenever a interface state changes netconf notification is sent. Then get which bridge the nic is connected and change the state of the interfaces of the VMs on that bridge.
 Monitoring
+## Performance
+* VM are pinned to specific core to increase performance. If multiple cores, they need to be in the same NUMA node otherwise they will have access to different cache.
