@@ -43,3 +43,11 @@ When a NIC goes down the VM is not aware of the state of the NIC as it is connec
 Monitoring
 ## Performance
 * VM are pinned to specific core to increase performance. If multiple cores, they need to be in the same NUMA node otherwise they will have access to different cache.
+
+## Portal Backend, login, authentication, NodeJS
+* Set up a nodejs based web server for login and authentication apis. Authentication includes creating a session, storing the session information. Attaching the session information in a cookie. Every request will be checked for the session cookie and express-session will verify the session exists in session store. If present the user is already logged in. express-session de-serialize the session information from the store to req.session. The session cookie was sent by signing with the secret key. So, tampering is not possible. Any attacker need to have the session cookie to use the logged in session. Now even if cookie is not HttpOnly, because of same origin policy of the browser, another site won't be able to access the cookie. But CSRF requests will pass the cookie automatically. For that we need to do CSRF prevention. If the connection is not https, attacker can retrieve the session from cookie with sniffing.
+* ConfD uses different apis, Initially set up nginx as proxy for confd. But confd is authenticated by username/password, token not supported. So need to proxy confd apis from nodejs. username password will be attached to cookie session and then passed to confd apis. Instead we can just save the username and password in session and use it.
+* If user cookie exist but, session doesn't exist due to server restart, delete cookie and log out.
+* Count number of unsuccessful attempts, and block login.
+* Change default password.
+* proxy requests to confd.
