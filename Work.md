@@ -58,3 +58,10 @@ httpOnly - Ensures the cookie is sent only over HTTP(S), not client JavaScript, 
 domain - indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next.
 path - indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request.
 expires - use to set expiration date for persistent cookies.
+
+## High Availability
+* Only two nodes need to be configured in high availability cluster setup.
+* After fail-over the other node need to be bring up all the VM(s), so enough resources need to be present.
+* Can be configured as active-active where both nodes are running different services, but then after fail-over there need to be enough resource to bring up failed node. It is very important to move the whole service chain, not just partial VM. Because, a service chain consisting of Router and firewall, both need to be in the same host. How to address this?
+* If a VM in a service chain fails, do we move the whole service chain or try to recover the VM.
+* In case 
