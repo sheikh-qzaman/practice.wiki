@@ -3,3 +3,5 @@
 *  Counting sort:
 
 ![](https://github.com/sheikh-qzaman/sheikh-qzaman.github.io/blob/master/images/count_sort.jpg)
+
+* String, array problems: think about sorting, divide and conquer, dynamic programming
