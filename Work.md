@@ -66,7 +66,7 @@ expires - use to set expiration date for persistent cookies.
 * If a VM in a service chain fails, do we move the whole service chain or try to recover the VM.
 * In case 
 
-Service Chain Monitoring:
+## Service Chain Monitoring:
 Orchestrator will give the list of VMs, each incoming/outgoing interfaces, network they are connected to, IP on those vNIC, the VLAN information. From there we have to formulate the service chain. First we'll put container and connect to the beginning and end of the service chain. If this connected to a OVS we connect the container to OVS, if to SR-IOV, connect the container to SR-IOV VF of the same pnic. There were issues getting the traffic from SR-IOV as SR-IOV is hair-pinned or in vespa mode. If this service chain is not working, then we go granular and try to pin point the source of issue.
 * Some interfaces has multiple sub interfaces, so we need to try all the sub-interfaces with different vlan configuration.
 * For container, the gateway will be the interface which is in same bridge, and the destination will be the container on the other end.
