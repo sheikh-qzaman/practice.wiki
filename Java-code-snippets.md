@@ -33,8 +33,20 @@ IntStream.range(0, a.length).forEach(i -> list.add(a[i]));
 pq.addAll(list);
 ```
 Returning e1 - e2 will form max heap. Return e2 - e1 to form min heap.
-
-## Regular Expression
+### Collection
+To sort a collection:
+```
+Collections.sort(list,[comparator]);
+```
+List of integer array can be declared
+```
+List<int[]> list = new ArrayList<>();
+```
+List toArray() method returns Object[]. To get the int[][] use:
+```
+list.toArray(new int[0][]);
+```
+### Regular Expression
 * Use escape character for split function, i.e. to split a string based on '.' need to use:
 ```
 str.split('\\.');
