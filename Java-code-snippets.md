@@ -33,3 +33,20 @@ IntStream.range(0, a.length).forEach(i -> list.add(a[i]));
 pq.addAll(list);
 ```
 Returning e1 - e2 will form max heap. Return e2 - e1 to form min heap.
+
+## Regular Expression
+* Use escape character for split function, i.e. to split a string based on '.' need to use:
+```
+str.split('\\.');
+```
+* For splitting based on spaces, need to check if the space, tab and all the whitespace need to considered. Also need to take all the spaces not just only one occurance of it.
+* To split on multiple occurrences of whitespace:
+```
+str.split('\\s+');
+or
+str.split('[\s]+');
+```
+* Just to split on multiple occurances of space:
+```
+str.split(' +');
+```
