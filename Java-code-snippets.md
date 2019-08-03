@@ -1,10 +1,9 @@
 ### HashMap
 * To insert values and check for null for first insert
 ```
-if (!map.containsKey(key)) {
-    map.put(key, new ArrayList<>());
-}
-map.get(key).add(s);
+List<Integer> list = map.getOrDefault(key, new ArrayList<>());
+list.add(val);
+map.put(key, list);
 ```
 * If values are a collection, add all the values:
 ```
@@ -15,6 +14,12 @@ list.addAll(map.values());
 for(Map.Entry<String, List<String>> entry : map.entrySet()) {
     entry.getValue();
     entry.getKey();
+}
+```
+* Iterate over the keys:
+```
+for(String key : map.keySet()) {
+    int val = map.get(key);
 }
 ```
 
