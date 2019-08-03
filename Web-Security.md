@@ -18,8 +18,9 @@ However I've seen CSRF token to be saved in the cookie. This most probably works
 * The attacker cannot read or change the value of the cookie due to the same-origin policy, and thus cannot guess the right GET/POST parameter. So adding CSRF token in cookie is fine.
 * If you decide to put the CSRF-token in a cookie then remember to mark that cookie as HttpOnly. 
 * There is no way to access anything about the HttpOnly cookies from "non-HTTP" APIs, e.g. JavaScript. By design, neither reading, nor writing such cookies is possible.
+* csrf token can be sent by cookie or hidden field in form.
 
-JSON Web Token:
+## JSON Web Token:
 Although JWTs can be encrypted to also provide secrecy between parties, we will focus on signed tokens. Signed tokens can verify the integrity of the claims contained within it, while encrypted tokens hide those claims from other parties. When tokens are signed using public/private key pairs, the signature also certifies that only the party holding the private key is the one that signed it.
 
 To create the signature part you have to take the encoded header, the encoded payload, a secret, the algorithm specified in the header, and sign that.
