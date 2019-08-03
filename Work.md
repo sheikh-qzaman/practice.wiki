@@ -70,7 +70,10 @@ expires - use to set expiration date for persistent cookies.
 Orchestrator will give the list of VMs, each incoming/outgoing interfaces, network they are connected to, IP on those vNIC, the VLAN information. From there we have to formulate the service chain. First we'll put container and connect to the beginning and end of the service chain. If this connected to a OVS we connect the container to OVS, if to SR-IOV, connect the container to SR-IOV VF of the same pnic. There were issues getting the traffic from SR-IOV as SR-IOV is hair-pinned or in vespa mode. If this service chain is not working, then we go granular and try to pin point the source of issue.
 * Some interfaces has multiple sub interfaces, so we need to try all the sub-interfaces with different vlan configuration.
 * For container, the gateway will be the interface which is in same bridge, and the destination will be the container on the other end.
-
-* If ASAv is in bridge mode, then the next of of 
-* Some router like doesn't allow ICMP for ping, only TCP, but for Palo Alto network, ping works through ICMP.
+* If ASAv is in bridge mode, then the next hop is not ASAv, but the outgoing interface connected to ASAv. So this is L2 service chain. Patent Pending.
+* Some router like ISRv doesn't allow ICMP for ping, only TCP, but for Palo Alto network, ping works through ICMP.
+* The round trip latency of ping can be used to measure the service chain throughput.
+* When we don't get ping, we have to identify the broken link by placing the container with granular chains.
+* Constructing the service chain was the difficult part.
+* If the IN router interface is a VPN end point, then we cannot send ping, as the container need to establish a VPN tunnel to traffic to be forwarded. Known Issue.
 
