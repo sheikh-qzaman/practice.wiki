@@ -58,6 +58,7 @@ httpOnly - Ensures the cookie is sent only over HTTP(S), not client JavaScript, 
 domain - indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next.
 path - indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request.
 expires - use to set expiration date for persistent cookies.
+* For every page request, the server session is checked and the cookie session id is also checked. If both exists then the user has an active session and logged in automatically.
 
 ## High Availability
 * Only two nodes need to be configured in high availability cluster setup.
