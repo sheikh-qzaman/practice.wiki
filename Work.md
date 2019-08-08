@@ -77,4 +77,11 @@ Orchestrator will give the list of VMs, each incoming/outgoing interfaces, netwo
 * When we don't get ping, we have to identify the broken link by placing the container with granular chains.
 * Constructing the service chain was the difficult part.
 * If the IN router interface is a VPN end point, then we cannot send ping, as the container need to establish a VPN tunnel to traffic to be forwarded. Known Issue.
+* If a router doesn't broadcast it's routes, then the router before it will not be able to find the next hop. So the before router is not faulty.
 
+## ESC VM Lifecycle
+* ESC has VIM driver for different cloud providers, i.e openstack, vcenter, aws. We need to add a VIM driver for KVM based NFVIS platform. On NFVIS there will be lower level apis which VIM driver will talk to for VM/service chain deployment. VimUtils.java
+* Read metadata regarding admin password, configuration, security groups (which port to open, which protocol to open) from a file and parse it with json.
+Backend Javascript:
+Register Image:
+Check whether image exists. Create appropriate size volume and volume pool for the image. store the image in the volume
