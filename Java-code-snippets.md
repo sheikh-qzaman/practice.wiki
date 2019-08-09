@@ -5,7 +5,11 @@ List<Integer> list = map.getOrDefault(key, new ArrayList<>());
 list.add(val);
 map.put(key, list);
 ```
-* If values are a collection, add all the values:
+* HashMap values() returns Collection<V>, to put in a list:
+```
+List<Integer> list = new ArrayList(map.values());
+```
+or
 ```
 list.addAll(map.values());
 ```
