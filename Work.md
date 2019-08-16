@@ -80,6 +80,7 @@ Orchestrator will give the list of VMs, each incoming/outgoing interfaces, netwo
 * If a router doesn't broadcast it's routes, then the router before it will not be able to find the next hop. So the before router is not faulty.
 
 ## ESC VM Lifecycle
+DPDK  hot-mod  dependency•Preserving  mac-address, uuidfor  back-up  / restore
 * ESC has VIM driver for different cloud providers, i.e openstack, vcenter, aws. We need to add a VIM driver for KVM based NFVIS platform. On NFVIS there will be lower level apis which VIM driver will talk to for VM/service chain deployment. VimUtils.java
 * Read metadata regarding admin password, configuration, security groups (which port to open, which protocol to open) from a file and parse it with json.
 Backend Javascript:
