@@ -2,9 +2,9 @@
 * Consider sorting the array.
 * Think double pointer.
 * Divide and Conquer.
-### For subarray sum related questions: prefix sum.
+* For subarray sum related questions: prefix sum.
 
-Problems:
+## Problems:
 ### 974. Subarray Sums Divisible by K
 
 Given an array A of integers, return the number of (contiguous, non-empty) subarrays that have a sum divisible by K.
