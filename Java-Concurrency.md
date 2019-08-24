@@ -11,3 +11,4 @@ References:
 * http://tutorials.jenkov.com/java-concurrency/semaphores.html
 * https://www.baeldung.com/java-semaphore
 * https://netjs.blogspot.com/2017/03/volatile-in-java_20.html
+* https://www.journaldev.com/2377/java-lock-example-reentrantlock
