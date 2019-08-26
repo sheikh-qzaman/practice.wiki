@@ -1,3 +1,5 @@
+### Java Terminology:
+1. transient: transient is a Java keyword which marks a member variable not to be serialized when it is persisted to streams of bytes.
 * Internal and External Iteration
 https://howtodoinjava.com/java8/java-8-tutorial-internal-vs-external-iteration/
 * Java Stream
