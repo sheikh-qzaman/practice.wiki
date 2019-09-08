@@ -1,4 +1,5 @@
 ## REST
+[What Are RESTful Web Services?](https://docs.oracle.com/javaee/7/tutorial/jaxrs001.htm)
 * why rest is beneficial
 * The architectural style for creating web api are
 * * HTTP for client server communication
