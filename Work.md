@@ -2,6 +2,7 @@
 DPDK is a library which works in conjunction with OVS. In plain OVS the control plane is in user space but the data plane is in kernel space. So when a packet routing entry is missed, there needs to be context switch between from the kernel space to user space. In case of DPDK both control and data plane are in user space. So there are no context switch. Thus improve in performance.
 * PMD core allocation needs to take care of NUMA nodes.
 ### ISRv can't handle multiple queue. Packets drop.
+### With DPDK lldp doesn't work. As the NIC is removed from kernel and put into dpdk driver, lldp doesn't work. Workaround is to put a veth pair in the bridge and mirror the traffic from the nic to the veth. Then apply the lldp on the veth.
 ### Hugepage
 VM and OVS needs hugepages. The rest of the system uses regular pages. Allocating hugepages upfront limits the system to grow if needed. We can't predict how much RAM is enough. Tomcat/Java also hogs lots of RAM. Dynamic hugepage solves the problem, but if the system memory is fragmented then the performance will not be as good. Also setting up large size of hugepage takes lots of time. Some of the system has very high RAM. Hugepage allocation during after system comes up takes too long, needs to be done during system boots up. 1GB huge pages are better but smaller VM's will waste RAM.
 ## Cgroup
