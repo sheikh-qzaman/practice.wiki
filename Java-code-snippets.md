@@ -1,3 +1,5 @@
+### Comparator
+
 ### HashMap
 * To insert values and check for null for first insert
 ```
