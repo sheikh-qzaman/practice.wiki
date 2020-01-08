@@ -19,3 +19,10 @@
 * Read sequentially from main memory at 4 GB/s
 * 6-7 world-wide round trips per second
 * 2,000 round trips per second within a data center
+
+Hashing:
+* MD5 suffers from collision.
+* BASE62 is useful over BASE64 for url as base62 only inlcudes (a-Z,0-9).
+
+### HTTP
+* HTTP Long Polling https://www.ably.io/concepts/long-polling
