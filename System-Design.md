@@ -29,5 +29,8 @@
 * MD5 suffers from collision.
 * BASE62 is useful over BASE64 for url as base62 only inlcudes (a-Z,0-9).
 
+### SQL vs NoSQL
+https://www.mongodb.com/nosql-explained
+
 ### HTTP
 * HTTP Long Polling https://www.ably.io/concepts/long-polling
