@@ -34,3 +34,7 @@ https://www.mongodb.com/nosql-explained
 
 ### HTTP
 * HTTP Long Polling https://www.ably.io/concepts/long-polling
+
+## System Design
+### Tiny URL
+* https://medium.com/@sandeep4.verma/system-design-scalable-url-shortener-service-like-tinyurl-106f30f23a82
